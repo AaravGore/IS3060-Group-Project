@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The current research-request process for the fictional Red Butte Investment Club.">
+  <title>Red Butte Investment Club | Current Process</title>
+
+  <!-- Bootstrap supplies the responsive grid, navigation, and components. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <style>
+    :root {
+      --red: #cc0000;
+      --dark-red: #8e0000;
+      --ink: #17181d;
+      --muted: #667085;
+      --line: #e7eaf0;
+      --paper: #f8f9fb;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .navbar {
+      background: rgba(23, 24, 29, .97);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .navbar-brand { font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      align-items: center;
+      background: var(--red);
+      border-radius: .35rem;
+      color: #fff;
+      display: inline-flex;
+      font-size: .78rem;
+      font-weight: 900;
+      height: 1.9rem;
+      justify-content: center;
+      margin-right: .55rem;
+      width: 1.9rem;
+    }
+
+    .nav-link { font-weight: 650; }
+    .nav-link:hover, .nav-link:focus { color: #fff !important; }
+
+    .hero {
+      background:
+        radial-gradient(circle at 83% 16%, rgba(255,255,255,.16), transparent 24rem),
+        linear-gradient(125deg, #840000, var(--red) 60%, #e13d3d);
+      color: #fff;
+      overflow: hidden;
+      padding: 6rem 0 5.25rem;
+      position: relative;
+    }
+
+    .hero::after {
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      content: "";
+      height: 34rem;
+      position: absolute;
+      right: -17rem;
+      top: -14rem;
+      width: 34rem;
+    }
+
+    .hero .container { position: relative; z-index: 1; }
+    .eyebrow, .section-label {
+      font-size: .76rem;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow { align-items: center; display: flex; gap: .55rem; }
+    .eyebrow::before {
+      background: currentColor;
+      content: "";
+      height: 2px;
+      width: 1.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.45rem, 5vw, 4.5rem);
+      font-weight: 850;
+      letter-spacing: -.065em;
+      line-height: .98;
+      max-width: 47rem;
+    }
+
+    .hero-copy {
+      color: rgba(255,255,255,.88);
+      font-size: 1.08rem;
+      max-width: 40rem;
+    }
+
+    .btn-light { color: var(--dark-red); font-weight: 750; }
+    .btn-outline-light { font-weight: 700; }
+
+    .workflow-card {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 1rem;
+      box-shadow: 0 1.5rem 3.5rem rgba(71,0,0,.22);
+      padding: 1.2rem;
+    }
+
+    .workflow-title {
+      border-bottom: 1px solid rgba(255,255,255,.18);
+      font-size: .82rem;
+      font-weight: 800;
+      padding-bottom: .9rem;
+    }
+
+    .workflow-step {
+      align-items: center;
+      display: flex;
+      gap: .75rem;
+      padding: .85rem 0;
+    }
+
+    .workflow-step + .workflow-step { border-top: 1px solid rgba(255,255,255,.14); }
+    .step-number {
+      align-items: center;
+      background: rgba(255,255,255,.16);
+      border-radius: 50%;
+      display: inline-flex;
+      flex: 0 0 auto;
+      font-size: .75rem;
+      font-weight: 800;
+      height: 1.75rem;
+      justify-content: center;
+      width: 1.75rem;
+    }
+
+    .workflow-step strong, .workflow-step span { display: block; }
+    .workflow-step strong { font-size: .88rem; }
+    .workflow-step span { color: rgba(255,255,255,.7); font-size: .75rem; }
+
+    .section-space { padding: 5.5rem 0; }
+    .section-label { color: var(--red); }
+    .section-title {
+      font-size: clamp(2rem, 3.6vw, 3.15rem);
+      font-weight: 850;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+
+    .section-copy { color: var(--muted); font-size: 1.02rem; max-width: 43rem; }
+    .role-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      height: 100%;
+      padding: 1.6rem;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .role-card:hover { box-shadow: 0 1rem 2.5rem rgba(30,35,49,.09); transform: translateY(-.2rem); }
+    .role-icon {
+      align-items: center;
+      background: #fff1f1;
+      border-radius: .7rem;
+      color: var(--red);
+      display: inline-flex;
+      font-size: .85rem;
+      font-weight: 900;
+      height: 2.65rem;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      width: 2.65rem;
+    }
+
+    .role-card h3 { font-size: 1.12rem; font-weight: 800; }
+    .role-card p { color: var(--muted); font-size: .93rem; margin-bottom: 0; }
+    .current-note {
+      background: #fff7e7;
+      border-left: 4px solid #f2a900;
+      border-radius: 0 .75rem .75rem 0;
+      color: #6d4700;
+      font-size: .94rem;
+      margin-top: 2rem;
+      padding: 1rem 1.15rem;
+    }
+
+    .updates { background: #17191e; color: #fff; }
+    .updates .section-label { color: #ff9a9a; }
+    .updates .section-copy { color: #b9c0cc; }
+    .update-card {
+      background: #22252c;
+      border: 1px solid #343842;
+      border-radius: .9rem;
+      height: 100%;
+      padding: 1.5rem;
+    }
+
+    .update-card .update-label {
+      color: #ff9a9a;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .update-card h3 {
+      color: #fff;
+      font-size: 1.06rem;
+      font-weight: 850;
+      margin: .55rem 0 .45rem;
+    }
+
+    .update-card p {
+      color: #c6ccd5;
+      font-size: .92rem;
+      margin: 0;
+    }
+
+    .btn-club {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 750;
+    }
+
+    .btn-club:hover, .btn-club:focus { background: var(--dark-red); border-color: var(--dark-red); color: #fff; }
+
+    .how-it-works { background: #fff; }
+    .numbered-step { display: flex; gap: 1rem; position: relative; }
+    .numbered-step:not(:last-child)::after {
+      background: #e4e7ec;
+      content: "";
+      height: calc(100% - 2.5rem);
+      left: 1.1rem;
+      position: absolute;
+      top: 2.7rem;
+      width: 2px;
+    }
+
+    .numbered-bullet {
+      align-items: center;
+      background: #fff1f1;
+      border: 1px solid #ffd1d1;
+      border-radius: 50%;
+      color: var(--red);
+      display: inline-flex;
+      flex: 0 0 auto;
+      font-size: .8rem;
+      font-weight: 850;
+      height: 2.25rem;
+      justify-content: center;
+      width: 2.25rem;
+    }
+
+    .numbered-step h3 { font-size: 1rem; font-weight: 800; margin: .1rem 0 .35rem; }
+    .numbered-step p { color: var(--muted); font-size: .91rem; margin-bottom: 1.7rem; }
+    .contact-panel {
+      background: linear-gradient(135deg, #fdf1f1, #fff);
+      border: 1px solid #f2dada;
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+
+    .contact-panel h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 850; letter-spacing: -.05em; }
+    .footer { background: #121419; color: #aeb6c3; padding: 1.65rem 0; }
+    .footer a { color: #e8ebef; font-size: .88rem; text-decoration: none; }
+    .footer a:hover, .footer a:focus { color: #fff; text-decoration: underline; }
+    @media (max-width: 991.98px) {
+      .hero { padding: 5rem 0 4.25rem; }
+      .workflow-card { margin-top: .5rem; }
+    }
+
+    @media (max-width: 575.98px) {
+      .section-space { padding: 4rem 0; }
+      .hero { padding: 4.25rem 0 3.75rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#home">
+        <span class="brand-mark" aria-hidden="true">RB</span> Red Butte IC
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero: describes the current, as-is request process. -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-3">University of Utah · Student-led investing</p>
+            <h1>Research requests currently live in chats and inboxes.</h1>
+            <p class="hero-copy mt-4 mb-4">
+              At Red Butte Investment Club, portfolio managers usually post a research question in the group chat or email the club president. Student analysts coordinate there before sharing a finished report.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-light btn-lg px-4" href="#updates">See current information</a>
+              <a class="btn btn-outline-light btn-lg px-4" href="#about">How requests work</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <aside class="workflow-card" aria-label="Current research request workflow">
+              <div class="workflow-title">Current request flow (as-is)</div>
+              <div class="workflow-step"><span class="step-number">1</span><div><strong>A request is posted</strong><span>A PM sends it in the group chat or by email.</span></div></div>
+              <div class="workflow-step"><span class="step-number">2</span><div><strong>Details are clarified</strong><span>Scope and timing are discussed in replies.</span></div></div>
+              <div class="workflow-step"><span class="step-number">3</span><div><strong>An analyst volunteers</strong><span>Ownership is agreed informally in messages.</span></div></div>
+              <div class="workflow-step"><span class="step-number">4</span><div><strong>Research is shared</strong><span>The report is sent back by chat or email.</span></div></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About: explains who uses the current process and how it works now. -->
+    <section class="section-space" id="about">
+      <div class="container">
+        <div class="row align-items-end g-4 mb-4">
+          <div class="col-lg-8">
+            <p class="section-label mb-2">About the process</p>
+            <h2 class="section-title mb-3">Requests arrive wherever the conversation happens.</h2>
+            <p class="section-copy mb-0">
+              There is not yet a shared tracker. The club relies on group-chat threads and email messages to ask for research, clarify the scope, find an analyst, and check in before meetings.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <p class="text-lg-end mb-0 text-secondary small">Built for collaboration—not as investment advice.</p>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-md-4">
+            <article class="role-card">
+              <div class="role-icon" aria-hidden="true">PM</div>
+              <h3>Portfolio managers</h3>
+              <p>Post a question in the group chat or email the club president when research is needed for a portfolio discussion.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="role-card">
+              <div class="role-icon" aria-hidden="true">A</div>
+              <h3>Student analysts</h3>
+              <p>Watch the chat and email for requests, then volunteer to research a company or topic and share findings when ready.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="role-card">
+              <div class="role-icon" aria-hidden="true">P</div>
+              <h3>Club president</h3>
+              <p>Receives emailed requests, relays details to the group, and checks message threads for updates before meetings.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="current-note">
+          <strong>Current-process limitation:</strong> Because requests and updates are spread across messages, details and deadlines can be hard to find, similar research can overlap, and portfolio managers often need to ask for status updates.
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Information: short club updates for the as-is process. -->
+    <section class="updates section-space" id="updates">
+      <div class="container">
+        <div class="row align-items-end g-4">
+          <div class="col-lg-8">
+            <p class="section-label mb-2">Current information</p>
+            <h2 class="section-title mb-3">Current club information.</h2>
+            <p class="section-copy mb-0">Sample updates show how the club currently communicates research requests and meeting information.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end"><p class="small text-secondary mb-0">Draft 1 · Current process view</p></div>
+        </div>
+
+        <div class="row g-4 mt-3">
+          <div class="col-md-6">
+            <article class="update-card">
+              <p class="update-label">Next portfolio meeting</p>
+              <h3>Wednesday, Nov. 4 · 7:00 PM</h3>
+              <p>Bring any completed research notes or discussion questions to the weekly meeting.</p>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="update-card">
+              <p class="update-label">Research requests</p>
+              <h3>Group chat or president email</h3>
+              <p>Portfolio managers should post the question in the club chat or email it to the club president.</p>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="update-card">
+              <p class="update-label">Analyst updates</p>
+              <h3>Shared in message threads</h3>
+              <p>Analysts generally reply in the chat or email thread when they begin work or have findings to share.</p>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="update-card">
+              <p class="update-label">Questions or deadlines</p>
+              <h3>Contact the club president</h3>
+              <p>For a change in scope or timing, send a direct message or email so the request can be relayed to the group.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow summary and contact call to action. -->
+    <section class="how-it-works section-space">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <p class="section-label mb-2">How it works today</p>
+            <h2 class="section-title mb-3">From a message to a meeting discussion.</h2>
+            <p class="section-copy">Without a shared request list, coordination happens through message threads, emails, and conversations before the club meets.</p>
+          </div>
+          <div class="col-lg-6 offset-lg-1">
+            <div class="numbered-step"><span class="numbered-bullet">01</span><div><h3>A request appears</h3><p>A portfolio manager posts a research question in the group chat or emails the club president.</p></div></div>
+            <div class="numbered-step"><span class="numbered-bullet">02</span><div><h3>An analyst volunteers</h3><p>An analyst may reply or be connected through messages, with the scope and timing discussed in the thread.</p></div></div>
+            <div class="numbered-step"><span class="numbered-bullet">03</span><div><h3>Updates and research are shared</h3><p>Progress is requested through chat or email, and the final report is shared the same way before or during a meeting.</p></div></div>
+          </div>
+        </div>
+
+        <div class="contact-panel mt-5" id="contact">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <p class="section-label mb-2">Contact</p>
+              <h2 class="mb-2">Have a research idea for the next portfolio meeting?</h2>
+              <p class="text-secondary mb-0">Reach the club president to discuss a request, analyst role, or meeting schedule.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a class="btn btn-club btn-lg px-4" href="mailto:president@redbutteclub.example">Email the president</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+      <span class="small">© 2026 Red Butte Investment Club · Fictional student organization</span>
+      <div class="d-flex gap-4"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap bundle enables the mobile navigation toggle. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
