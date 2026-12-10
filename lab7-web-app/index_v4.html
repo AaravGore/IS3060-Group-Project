@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wasatch Outfitters Collective | Capital Request Portal</title>
+<style>
+  :root{--navy:#1f3a5f;--green:#2e7d4f;--red:#b3261e;--amber:#b26a00;--bg:#f4f6f9;--line:#d9dee6;--ink:#1d2430;--muted:#5b6575}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--navy);color:#fff;padding:16px 32px;display:flex;align-items:center;justify-content:space-between}
+  header .brand{font-weight:700;font-size:20px}
+  header .brand span{opacity:.75;font-weight:400;font-size:15px;margin-left:8px}
+  header nav a{color:#fff;text-decoration:none;margin-left:20px;font-size:14px;opacity:.9}
+  main{max-width:1180px;margin:0 auto;padding:24px 32px 48px}
+  .hero{margin:6px 0 20px}
+  .hero h1{margin:0 0 6px;font-size:26px}
+  .hero p{margin:0;color:var(--muted);max-width:820px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .card .v{font-size:24px;font-weight:700;margin-top:4px}
+  .grid{display:grid;grid-template-columns:420px 1fr;gap:20px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .panel h2{margin:0 0 4px;font-size:18px}
+  .panel .sub{margin:0 0 14px;color:var(--muted);font-size:13px}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px}
+  textarea{min-height:70px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .check{margin-top:14px;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.45;border:1px solid var(--line);background:#fafbfc}
+  .check.good{border-color:#b7dfc6;background:#eef8f2}
+  .check.bad{border-color:#f0c2be;background:#fdf1f0}
+  .check b{display:block;margin-bottom:4px;font-size:14px}
+  .err{color:var(--red);font-size:12px;margin-top:4px;display:none}
+  button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+  button:hover{opacity:.92}
+  .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+  .toolbar select{width:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--muted);font-weight:600;border-bottom:2px solid var(--line);padding:8px 6px}
+  td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .p-sub{background:#e8eef7;color:var(--navy)}
+  .p-rev{background:#fff3df;color:var(--amber)}
+  .p-ok{background:#e3f4ea;color:var(--green)}
+  .p-no{background:#fbe5e3;color:var(--red)}
+  .neg{color:var(--red);font-weight:700}
+  .pos{color:var(--green);font-weight:700}
+  .flag{color:var(--red);font-size:12px;font-weight:600}
+  .heat{margin-top:20px}
+  .heat table td,.heat table th{text-align:center}
+  .heat table td:first-child,.heat table th:first-child{text-align:left}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+  .toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:8px;font-size:14px;display:none}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Wasatch Outfitters Collective <span>Capital Request Portal</span></div>
+  <nav><a href="#request">New request</a><a href="#tracker">Tracker</a><a href="#history">Past ROI</a></nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Every capital purchase gets an ROI check before it is approved.</h1>
+    <p>Store managers submit one standard request. The portal pulls how that asset has performed at that store before, flags likely money-losers for extra justification, and sends every request to the Finance Director in one shared tracker.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="k">Open requests</div><div class="v" id="cOpen">0</div></div>
+    <div class="card"><div class="k">Flagged for review</div><div class="v" id="cFlag">0</div></div>
+    <div class="card"><div class="k">Capital requested</div><div class="v" id="cCap">$0</div></div>
+    <div class="card"><div class="k">2025 portfolio ROI</div><div class="v neg">-6.3%</div></div>
+  </div>
+
+  <div class="grid">
+    <section class="panel" id="request">
+      <h2>New capital request</h2>
+      <p class="sub">Replaces informal requests by text and email.</p>
+      <form id="form" novalidate>
+        <label for="manager">Store manager</label>
+        <input id="manager" placeholder="Full name">
+        <div class="err" id="e-manager">Enter your name.</div>
+        <div class="row">
+          <div>
+            <label for="store">Store</label>
+            <select id="store"><option value="">Select store</option><option>Downtown SLC</option><option>Park City</option><option>Sandy</option></select>
+            <div class="err" id="e-store">Choose a store.</div>
+          </div>
+          <div>
+            <label for="asset">Asset type</label>
+            <select id="asset"><option value="">Select asset</option><option>E-Bikes</option><option>High-End Skis</option><option>Guided Tour Vans</option><option>Store Remodel</option></select>
+            <div class="err" id="e-asset">Choose an asset.</div>
+          </div>
+        </div>
+        <label for="cost">Purchase cost ($)</label>
+        <input id="cost" type="number" min="1" placeholder="e.g. 25000">
+        <div class="err" id="e-cost">Enter a cost above $0.</div>
+        <div class="row">
+          <div>
+            <label for="rev">Expected revenue, year 1 ($)</label>
+            <input id="rev" type="number" min="0" placeholder="e.g. 32000">
+          </div>
+          <div>
+            <label for="maint">Expected maintenance, year 1 ($)</label>
+            <input id="maint" type="number" min="0" placeholder="e.g. 3000">
+          </div>
+        </div>
+        <div class="err" id="e-rev">Enter expected revenue and maintenance.</div>
+
+        <div class="check" id="check">Pick a store and asset to see how it has performed before.</div>
+
+        <label for="why">Business justification</label>
+        <textarea id="why" placeholder="Why does this store need it?"></textarea>
+        <div class="err" id="e-why">Add a justification.</div>
+
+        <button type="submit">Submit to Finance Director</button>
+      </form>
+    </section>
+
+    <section class="panel" id="tracker">
+      <h2>Request tracker</h2>
+      <p class="sub">One shared view for managers, the Finance Director, and leadership.</p>
+      <div class="toolbar">
+        <select id="fStore"><option value="">All stores</option><option>Downtown SLC</option><option>Park City</option><option>Sandy</option></select>
+        <select id="fStatus"><option value="">All statuses</option><option>Submitted</option><option>Finance review</option><option>Approved</option><option>Declined</option></select>
+      </div>
+      <table>
+        <thead><tr><th>Request</th><th>Store / asset</th><th>Cost</th><th>Projected ROI</th><th>Past ROI</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+
+      <div class="heat" id="history">
+        <h2 style="font-size:16px;margin:0 0 8px">Past ROI by store and asset (2025)</h2>
+        <table id="heat"></table>
+        <p class="sub" style="margin-top:8px">Source: 400 WOC capital investments, 2025 (ROI = net profit / initial cost).</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>Prototype built with AI-assisted coding for IS 3060 · Sample requests are illustrative · Past ROI uses the team's WOC dataset.</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+  // Past ROI (%) by store and asset, from woc_track_e_finance.csv (2025)
+  const PAST = {
+    "Downtown SLC": {"E-Bikes":36.0,"Guided Tour Vans":-25.2,"High-End Skis":-34.1,"Store Remodel":-10.5},
+    "Park City":    {"E-Bikes":-21.3,"Guided Tour Vans":-14.4,"High-End Skis":74.0,"Store Remodel":-26.8},
+    "Sandy":        {"E-Bikes":-21.7,"Guided Tour Vans":-20.8,"High-End Skis":-2.2,"Store Remodel":-8.0}
+  };
+  const ASSETS = ["E-Bikes","High-End Skis","Guided Tour Vans","Store Remodel"];
+  const $ = id => document.getElementById(id);
+  const money = n => "$" + Math.round(n).toLocaleString();
+  const pct = n => (n>0?"+":"") + n.toFixed(1) + "%";
+  const cls = n => n<0 ? "neg" : "pos";
+
+  let requests = [
+    {id:"CR-101",manager:"J. Park",store:"Park City",asset:"High-End Skis",cost:28000,rev:52000,maint:2500,status:"Approved"},
+    {id:"CR-102",manager:"M. Reyes",store:"Downtown SLC",asset:"High-End Skis",cost:30000,rev:24000,maint:3000,status:"Finance review"},
+    {id:"CR-103",manager:"A. Chen",store:"Downtown SLC",asset:"E-Bikes",cost:26000,rev:39000,maint:3500,status:"Submitted"},
+    {id:"CR-104",manager:"T. Olsen",store:"Sandy",asset:"Store Remodel",cost:22000,rev:18000,maint:1500,status:"Declined"}
+  ];
+  let next = 105;
+
+  const projected = r => ((r.rev - r.maint - r.cost) / r.cost) * 100;
+  const isFlag = r => PAST[r.store][r.asset] < 0 || projected(r) < 0;
+  const pillClass = s => ({"Submitted":"p-sub","Finance review":"p-rev","Approved":"p-ok","Declined":"p-no"})[s];
+
+  function render(){
+    const fs=$("fStore").value, ft=$("fStatus").value;
+    $("rows").innerHTML = requests.filter(r=>(!fs||r.store===fs)&&(!ft||r.status===ft)).map(r=>{
+      const p=projected(r), h=PAST[r.store][r.asset];
+      return `<tr><td><b>${r.id}</b><br><span style="color:#5b6575">${r.manager}</span></td>
+        <td>${r.store}<br>${r.asset}${isFlag(r)?'<br><span class="flag">⚠ Extra justification</span>':''}</td>
+        <td>${money(r.cost)}</td><td class="${cls(p)}">${pct(p)}</td><td class="${cls(h)}">${pct(h)}</td>
+        <td><span class="pill ${pillClass(r.status)}">${r.status}</span></td></tr>`;
+    }).join("") || '<tr><td colspan="6" style="color:#5b6575">No requests match these filters.</td></tr>';
+    const open = requests.filter(r=>r.status==="Submitted"||r.status==="Finance review");
+    $("cOpen").textContent = open.length;
+    $("cFlag").textContent = requests.filter(r=>isFlag(r)&&r.status!=="Declined").length;
+    $("cCap").textContent = money(open.reduce((s,r)=>s+r.cost,0));
+  }
+
+  function renderHeat(){
+    let h = "<tr><th>Store</th>" + ASSETS.map(a=>`<th>${a}</th>`).join("") + "</tr>";
+    for (const s in PAST) h += `<tr><td><b>${s}</b></td>` + ASSETS.map(a=>`<td class="${cls(PAST[s][a])}">${pct(PAST[s][a])}</td>`).join("") + "</tr>";
+    $("heat").innerHTML = h;
+  }
+
+  function updateCheck(){
+    const s=$("store").value, a=$("asset").value, c=+$("cost").value, rv=+$("rev").value, m=+$("maint").value;
+    const box=$("check");
+    if(!s||!a){box.className="check";box.innerHTML="Pick a store and asset to see how it has performed before.";return;}
+    const h=PAST[s][a];
+    let html=`<b>Past ROI for ${a} at ${s}: <span class="${cls(h)}">${pct(h)}</span></b>`;
+    let bad = h<0;
+    if(c>0 && $("rev").value!==""){
+      const p=((rv-m-c)/c)*100; bad = bad || p<0;
+      html += `Your projected year-1 ROI: <span class="${cls(p)}">${pct(p)}</span><br>`;
+    }
+    html += bad ? "⚠ Likely to lose money. Explain why this store is different (at least 50 characters). The Finance Director will review it first."
+                : "✓ This asset has paid off at this store. Standard Finance Director approval.";
+    box.className = "check " + (bad?"bad":"good");
+    box.innerHTML = html;
+  }
+
+  function showErr(id, on){ $("e-"+id).style.display = on ? "block" : "none"; return on; }
+
+  $("form").addEventListener("submit", e=>{
+    e.preventDefault();
+    const r={manager:$("manager").value.trim(),store:$("store").value,asset:$("asset").value,cost:+$("cost").value,rev:+$("rev").value,maint:+$("maint").value};
+    let bad=false;
+    bad = showErr("manager",!r.manager) || bad;
+    bad = showErr("store",!r.store) || bad;
+    bad = showErr("asset",!r.asset) || bad;
+    bad = showErr("cost",!(r.cost>0)) || bad;
+    bad = showErr("rev",$("rev").value===""||$("maint").value==="") || bad;
+    const why=$("why").value.trim();
+    const needLong = r.store && r.asset && r.cost>0 && isFlag(r);
+    const whyBad = !why || (needLong && why.length<50);
+    $("e-why").textContent = needLong && why ? "This request is flagged, so add at least 50 characters of justification." : "Add a justification.";
+    bad = showErr("why",whyBad) || bad;
+    if(bad) return;
+    r.id="CR-"+(next++); r.status = isFlag(r) ? "Finance review" : "Submitted";
+    requests.unshift(r); render();
+    $("form").reset(); updateCheck();
+    const t=$("toast"); t.textContent = `${r.id} sent to the Finance Director` + (r.status==="Finance review"?" (flagged for review)":"");
+    t.style.display="block"; setTimeout(()=>t.style.display="none",3000);
+  });
+
+  ["store","asset","cost","rev","maint"].forEach(id=>$(id).addEventListener("input",updateCheck));
+  $("fStore").addEventListener("change",render);
+  $("fStatus").addEventListener("change",render);
+  renderHeat(); render();
+</script>
+</body>
+</html>

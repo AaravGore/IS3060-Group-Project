@@ -4,3 +4,5 @@
 - `index_v2.html`: improved process
 - `index_v3.html`: innovative version
 - `Lab7_Process_Improvement_Evidence.pdf`: process overview, draft comparison, screenshots, and reflection
+- `index_v4.html`: WOC Capital Request Portal (prototype for the final presentation)
+- `Prototype_v4_WOC_Prompt_Log.md`: prompts and iterations for v4
