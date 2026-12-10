@@ -9,6 +9,8 @@ Wasatch Outfitters Collective (WOC) makes big capital investment decisions mostl
 ## Recommendation
 Build a centralized financial decision support system that pulls WOC's financial and operational data into one place so managers can compare investments across locations before committing money, backed by a standard approval process.
 
+**Live prototype demo:** [WOC Capital Request Portal](https://aaravgore.github.io/IS3060-Group-Project/lab7-web-app/index_v4.html)
+
 ## Track E Milestones
 
 | # | Milestone | Lab | Folder | Artifact |
@@ -17,7 +19,7 @@ Build a centralized financial decision support system that pulls WOC's financial
 | 2 | Decision Support & Business Analysis | Lab 6: Gemini | [`lab6-collaboration/`](lab6-collaboration/) | Team Google Doc (PDF copy plus link) with AI-assisted business analysis and a go/no-go recommendation |
 | 3 | Executive Decision Dashboard Prototype | Lab 3: Thunkable | [`lab3-mobile-app/`](lab3-mobile-app/) | WOC ROI Calculator app: share link and `WOC_App_Screenshots.pdf` |
 | 4 | Cloud Analytics Evaluation | Lab 5: Google Cloud | [`lab5-cloud/`](lab5-cloud/) | Google Cloud VM with NGINX, plus cost, performance, and scalability reflection |
-| 5 | AI-Assisted Dashboard Prototype | Lab 7: ChatGPT web page | [`lab7-web-app/`](lab7-web-app/) | Vibe-coded request tracker, `index_v1` to `v3.html`, and `Lab7_Process_Improvement_Evidence.pdf` |
+| 5 | AI-Assisted Dashboard Prototype | Lab 7: ChatGPT web page | [`lab7-web-app/`](lab7-web-app/) | Vibe-coded request tracker (`index_v1` to `v3.html`), then the WOC Capital Request Portal (`index_v4.html`, [live demo](https://aaravgore.github.io/IS3060-Group-Project/lab7-web-app/index_v4.html)), plus `Lab7_Process_Improvement_Evidence.pdf` and `Prototype_v4_WOC_Prompt_Log.md` |
 | 6 | Financial Governance & Implementation | (Lab 11 not assigned) | [`implementation-plan/`](implementation-plan/) | Phased rollout, governance rules, training, and success metrics |
 
 ## Supporting Artifacts
