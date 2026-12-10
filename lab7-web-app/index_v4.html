@@ -201,7 +201,7 @@
       const p=((rv-m-c)/c)*100; bad = bad || p<0;
       html += `Projected year-1 ROI for this request: <span class="${cls(p)}">${pct(p)}</span><br>`;
     }
-    html += bad ? "This purchase is likely to lose money. Add a justification of at least 50 characters explaining why it will perform better this time. It goes to the Finance Director for review before approval."
+    html += bad ? "This purchase is likely to lose money. Add a justification explaining why it will perform better this time. It goes to the Finance Director for review before approval."
                 : "This asset has paid off at this store. It goes to the Finance Director for standard approval.";
     box.className = "check " + (bad?"bad":"good");
     box.innerHTML = html;
@@ -221,7 +221,7 @@
     const why=$("why").value.trim();
     const needLong = r.store && r.asset && r.cost>0 && isFlag(r);
     const whyBad = !why || (needLong && why.length<50);
-    $("e-why").textContent = needLong && why ? "This request is flagged, so add at least 50 characters of justification." : "Add a justification.";
+    $("e-why").textContent = needLong && why ? "This request is flagged, so add a more detailed justification." : "Add a justification.";
     bad = showErr("why",whyBad) || bad;
     if(bad) return;
     r.id="CR-"+(next++); r.status = isFlag(r) ? "Finance review" : "Submitted";
