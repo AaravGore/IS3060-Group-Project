@@ -195,14 +195,14 @@
     const box=$("check");
     if(!s||!a){box.className="check";box.innerHTML="Pick a store and asset to see how it has performed before.";return;}
     const h=PAST[s][a];
-    let html=`<b>Past ROI for ${a} at ${s}: <span class="${cls(h)}">${pct(h)}</span></b>`;
+    let html=`<b>${a} at ${s} returned <span class="${cls(h)}">${pct(h)}</span> in 2025</b>`;
     let bad = h<0;
     if(c>0 && $("rev").value!==""){
       const p=((rv-m-c)/c)*100; bad = bad || p<0;
-      html += `Your projected year-1 ROI: <span class="${cls(p)}">${pct(p)}</span><br>`;
+      html += `Projected year-1 ROI for this request: <span class="${cls(p)}">${pct(p)}</span><br>`;
     }
-    html += bad ? "⚠ Likely to lose money. Explain why this store is different (at least 50 characters). The Finance Director will review it first."
-                : "✓ This asset has paid off at this store. Standard Finance Director approval.";
+    html += bad ? "This purchase is likely to lose money. Add a justification of at least 50 characters explaining why it will perform better this time. It goes to the Finance Director for review before approval."
+                : "This asset has paid off at this store. It goes to the Finance Director for standard approval.";
     box.className = "check " + (bad?"bad":"good");
     box.innerHTML = html;
   }
